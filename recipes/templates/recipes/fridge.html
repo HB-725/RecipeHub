@@ -1,0 +1,196 @@
+{% extends "recipes/layout.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" type="text/css" href="{% static 'recipes/css/index.css' %}?v=20250628">
+<link rel="stylesheet" type="text/css" href="{% static 'recipes/css/fridge.css' %}">
+
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center page-header">My Fridge</h2>
+        </div>
+    </div>
+
+    {% if not user.is_authenticated %}
+        <div class="row my-4">
+            <div class="col-lg-8 mx-auto">
+                <div class="alert alert-info text-center">
+                    <p class="mb-0">Please <a href="{% url 'login' %}" class="alert-link">login</a> to manage your fridge.</p>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if user.is_authenticated %}
+        <!-- Ingredients Table -->
+        <div class="row my-4">
+            <div class="col-lg-10 mx-auto">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3 px-4">
+                        <h5 class="mb-0"><i class="fas fa-list me-2"></i>Your Ingredients ({{ ingredients.count }})</h5>
+                        <button id="addIngredientBtn" class="btn btn-light btn-sm">
+                            <i class="fas fa-plus me-2"></i>Add Ingredient
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="ingredientsTable">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Ingredient</th>
+                                        <th>Quantity</th>
+                                        <th>Purchase Date</th>
+                                        <th>Expiry Date</th>
+                                        <th>Freshness</th>
+                                        <th>Notes</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for ingredient in ingredients %}
+                                        <tr>
+                                            <td>
+                                                <strong>{{ ingredient.name }}</strong>
+                                            </td>
+                                            <td>{{ ingredient.quantity }}</td>
+                                                                                            <td>
+                                                    {% if ingredient.start_date %}
+                                                        {{ ingredient.start_date|date:"M d, Y" }}
+                                                    {% endif %}
+                                                </td>
+                                                <td>
+                                                    {% if ingredient.expiry_date %}
+                                                        {{ ingredient.expiry_date|date:"M d, Y" }}
+                                                    {% endif %}
+                                                </td>
+                                            <td>
+                                                {% if ingredient.expiry_date %}
+                                                    {% if ingredient.is_expired %}
+                                                        <span class="badge bg-danger">
+                                                            <i class="fas fa-exclamation-triangle me-1"></i>Expired
+                                                        </span>
+                                                    {% elif ingredient.days_until_expiry != None and ingredient.days_until_expiry <= 3 %}
+                                                        <span class="badge bg-warning text-dark">
+                                                            <i class="fas fa-clock me-1"></i>Expiring Soon
+                                                        </span>
+                                                    {% else %}
+                                                        <span class="badge bg-success">
+                                                            <i class="fas fa-check me-1"></i>Fresh
+                                                        </span>
+                                                    {% endif %}
+                                                {% else %}
+                                                    <span class="badge bg-success">
+                                                        <i class="fas fa-check me-1"></i>Fresh
+                                                    </span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                {% if ingredient.notes %}
+                                                    <span title="{{ ingredient.notes }}">{{ ingredient.notes|truncatechars:30 }}</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <button class="btn btn-sm btn-outline-dark edit-btn" title="Edit" data-ingredient-id="{{ ingredient.id }}">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <form method="post" action="{% url 'delete_ingredient' ingredient.id %}" style="display: inline;">
+                                                        {% csrf_token %}
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete" onclick="return confirm('Are you sure you want to delete {{ ingredient.name }}?')">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr id="emptyRow">
+                                            <td colspan="7" class="text-center py-5">
+                                                <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                                                <h4 class="text-muted">Your fridge is empty!</h4>
+                                                <p class="text-muted">Click "Add Ingredient" above to get started.</p>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                    <!-- Hidden Add Form Row -->
+                                    <tr id="addIngredientRow" style="display: none;" class="table-active">
+                                        <form method="post" id="addIngredientForm">
+                                            {% csrf_token %}
+                                            <td>
+                                                <input type="text" name="name" class="form-control form-control-sm" placeholder="e.g., Tomatoes, Milk" required id="nameInput">
+                                            </td>
+                                            <td>
+                                                <input type="text" name="quantity" class="form-control form-control-sm" placeholder="e.g., 2 lbs, 1 gallon" required>
+                                            </td>
+                                            <td>
+                                                <input type="date" name="start_date" class="form-control form-control-sm">
+                                            </td>
+                                            <td>
+                                                <input type="date" name="expiry_date" class="form-control form-control-sm">
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-secondary">New</span>
+                                            </td>
+                                            <td>
+                                                <input type="text" name="notes" class="form-control form-control-sm" placeholder="Optional notes">
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <button type="submit" class="btn btn-sm btn-dark" title="Save">
+                                                        <i class="fas fa-check"></i>
+                                                    </button>
+                                                    <button type="button" class="btn btn-sm btn-secondary" title="Cancel" id="cancelAddBtn">
+                                                        <i class="fas fa-times"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </form>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <!-- Recipe Search Section -->
+        <div class="row my-4">
+            <div class="col-lg-10 mx-auto text-center">
+                <button id="searchRecipesBtn" class="btn btn-primary btn-lg">
+                    <i class="fas fa-search me-2"></i>Find Recipes with My Ingredients
+                </button>
+            </div>
+        </div>
+        
+        <!-- Recipe Results Section (hidden by default) -->
+        <div class="row my-4" id="recipeResultsSection" style="display: none;">
+            <div class="col-lg-10 mx-auto">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center py-3 px-4">
+                        <h5 class="mb-0"><i class="fas fa-utensils me-2"></i>Recipes You Can Make</h5>
+                        <button id="hideResultsBtn" class="btn btn-light btn-sm">
+                            <i class="fas fa-times me-2"></i>Hide Results
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="recipeResultsContainer">
+                            <!-- Recipe results will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+{{ user.is_authenticated|yesno:"true,false"|json_script:"user-authenticated" }}
+<script>
+    const isUserAuthenticated = JSON.parse(document.getElementById('user-authenticated').textContent) === 'true';
+</script>
+<script src="{% static 'recipes/js/shared.js' %}"></script>
+<script src="{% static 'recipes/js/fridge.js' %}"></script>
+{% endblock %} 

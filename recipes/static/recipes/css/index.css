@@ -1,0 +1,209 @@
+/* Navigation Auth Buttons */
+.auth-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+}
+
+.auth-buttons .nav-item {
+    margin-left: 10px;
+}
+
+/* Index Page Button Styles */
+.btn-primary,
+#searchBtn,
+button.btn-primary {
+    background-color: #212529 !important;
+    border-color: #212529 !important;
+    color: #fff !important;
+}
+
+.btn-primary:hover,
+#searchBtn:hover,
+button.btn-primary:hover {
+    background-color: #000 !important;
+    border-color: #000 !important;
+    color: #fff !important;
+}
+
+.btn-primary:focus,
+#searchBtn:focus,
+button.btn-primary:focus {
+    background-color: #000 !important;
+    border-color: #000 !important;
+    color: #fff !important;
+    box-shadow: 0 0 0 0.2rem rgba(33, 37, 41, 0.25) !important;
+}
+
+.btn-primary:active,
+#searchBtn:active,
+button.btn-primary:active {
+    background-color: #000 !important;
+    border-color: #000 !important;
+    color: #fff !important;
+}
+
+.btn-outline-primary,
+#loadMoreBtn,
+#returnToHomeBtn,
+button.btn-outline-primary {
+    background-color: #fff !important;
+    border-color: #212529 !important;
+    color: #212529 !important;
+}
+
+.btn-outline-primary:hover,
+#loadMoreBtn:hover,
+#returnToHomeBtn:hover,
+button.btn-outline-primary:hover {
+    background-color: #212529 !important;
+    border-color: #212529 !important;
+    color: #fff !important;
+}
+
+.btn-outline-primary:focus,
+#loadMoreBtn:focus,
+#returnToHomeBtn:focus,
+button.btn-outline-primary:focus {
+    background-color: #212529 !important;
+    border-color: #212529 !important;
+    color: #fff !important;
+    box-shadow: 0 0 0 0.2rem rgba(33, 37, 41, 0.25) !important;
+}
+
+.btn-outline-primary:active,
+#loadMoreBtn:active,
+#returnToHomeBtn:active,
+button.btn-outline-primary:active {
+    background-color: #212529 !important;
+    border-color: #212529 !important;
+    color: #fff !important;
+}
+
+.btn-dark:hover {
+    background-color: #333;
+    border-color: #333;
+    color: #fff;
+}
+
+.btn-outline-dark {
+    background-color: #fff;
+    border-color: #000;
+    color: #000;
+}
+
+.btn-outline-dark:hover {
+    background-color: #000;
+    border-color: #000;
+    color: #fff;
+}
+
+/* Recipe Card Styles */
+.recipe-card {
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border: 1px solid #dee2e6;
+    height: 152px;
+    overflow: hidden;
+}
+
+.recipe-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.recipe-card .row {
+    height: 100%;
+    margin: 0;
+}
+
+.recipe-card .col-md-4,
+.recipe-card .col-md-8 {
+    padding: 0;
+    height: 100%;
+}
+
+.recipe-image,
+.recipe-card .recipe-image,
+.recipe-card img.recipe-image {
+    object-fit: cover !important;
+    height: 100% !important;
+    width: 100% !important;
+    max-height: none !important;
+    min-height: 100% !important;
+}
+
+.recipe-card .card-body {
+    padding: 0.65rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.recipe-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: #212529;
+    line-height: 1.2;
+}
+
+.recipe-card .badge {
+    font-size: 0.7rem;
+    margin-bottom: 0.25rem;
+}
+
+.recipe-card .card-text {
+    margin-bottom: 0.25rem;
+}
+
+.recipe-instructions {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.85rem;
+    line-height: 1.2;
+    margin-bottom: 0;
+    flex-grow: 1;
+    word-wrap: break-word;
+    hyphens: none;
+    white-space: normal;
+}
+
+/* Heart Icon Styles */
+.heart-icon {
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: color 0.2s ease-in-out;
+}
+
+.heart-icon:hover {
+    color: #dc3545 !important;
+}
+
+.heart-icon.liked {
+    color: #dc3545 !important;
+}
+
+/* Page Header Styles */
+.page-header {
+    margin: 4px 0px;
+}
+
+/* Form Styles */
+.form-control:focus {
+    border-color: #000;
+    box-shadow: 0 0 0 0.2rem rgba(0,0,0,0.25);
+}
+
+/* Link Styles */
+a {
+    color: #000;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #333;
+} 

@@ -1,0 +1,9 @@
+/* Navigation Auth Buttons */
+.auth-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+}
+
+.auth-buttons .nav-item {
+    margin-left: 10px;
+} 

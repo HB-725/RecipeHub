@@ -1,0 +1,39 @@
+/* Common Button Styles */
+.btn-dark:hover {
+    background-color: #333;
+    border-color: #333;
+    color: #fff;
+}
+
+.btn-outline-dark {
+    background-color: #fff;
+    border-color: #000;
+    color: #000;
+}
+
+.btn-outline-dark:hover {
+    background-color: #000;
+    border-color: #000;
+    color: #fff;
+}
+
+/* Page Header Styles */
+.page-header {
+    margin: 4px 0px;
+}
+
+/* Form Styles */
+.form-control:focus {
+    border-color: #000;
+    box-shadow: 0 0 0 0.2rem rgba(0,0,0,0.25);
+}
+
+/* Link Styles */
+a {
+    color: #000;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #333;
+} 

@@ -1,0 +1,61 @@
+{% extends "recipes/layout.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" type="text/css" href="{% static 'recipes/css/index.css' %}?v=20250628">
+
+<div class="container-fluid">
+    <!-- Dynamic Header based on time -->
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center" id="mealHeader"></h2>
+        </div>
+    </div>
+
+    <!-- Search Section at Top -->
+    <div class="row my-5">
+        <div class="col-lg-8 mx-auto">
+            <div class="input-group input-group-lg">
+                <input type="text" class="form-control" id="searchInput" placeholder="Enter recipe name...">
+                <button class="btn btn-primary" type="button" id="searchBtn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipe Cards -->
+    <div class="row">
+        <div class="col-lg-8 mx-auto" id="recipesContainer">
+        </div>
+    </div>
+
+    <!-- Return to Home Button (hidden by default) -->
+    <div class="row my-3 mb-5" id="returnToHomeSection" style="display: none;">
+        <div class="col-12 text-center">
+            <button class="btn btn-outline-primary btn-lg" id="returnToHomeBtn">
+                <i class="fas fa-home me-2"></i>Return to Home
+            </button>
+        </div>
+    </div>
+
+    <!-- Load More Button -->
+    <div class="row my-3 mb-5" id="loadMoreSection">
+        <div class="col-12 text-center">
+            <button class="btn btn-outline-primary btn-lg" id="loadMoreBtn">
+                <i class="fas fa-utensils me-2"></i>Refresh
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Pass initial recipes data and user authentication status to JavaScript -->
+{{ recipes|json_script:"initial-recipes" }}
+{{ user.is_authenticated|yesno:"true,false"|json_script:"user-authenticated" }}
+<script>
+    const initialRecipes = JSON.parse(document.getElementById('initial-recipes').textContent);
+    const isUserAuthenticated = JSON.parse(document.getElementById('user-authenticated').textContent) === 'true';
+</script>
+    <script src="{% static 'recipes/js/shared.js' %}?v=20250629-simplified"></script>
+    <script src="{% static 'recipes/js/index.js' %}?v=20250629-simplified"></script>
+{% endblock %} 
